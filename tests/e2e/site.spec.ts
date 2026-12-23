@@ -234,6 +234,11 @@ test.describe('pages', () => {
       await page.goto(url);
       await expect(page).toHaveTitle(/Why They Stall$/);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S{3,}/);
+      const path = url === '/' ? '/' : `${url}/`;
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://whytheystall.taejunoh.com${path}`,
+      );
     }
   });
 
@@ -296,7 +301,7 @@ for (const entry of ENTRIES) {
         await expect(page.locator('#ratings')).toBeInViewport();
       });
 
-      test('entry follows the section order and shows the draft status', async ({ page }) => {
+      test('entry follows the section order and shows no draft note', async ({ page }) => {
         await page.goto(url);
         await expect(page.locator('h2')).toHaveText([
           'Why it happens',
@@ -307,9 +312,7 @@ for (const entry of ENTRIES) {
           'Check your app',
           'Sources',
         ]);
-        await expect(
-          page.getByText('Draft. Some original papers are still to be read.'),
-        ).toBeVisible();
+        await expect(page.locator('.status')).toHaveCount(0);
         await expect(page.locator('.sources li')).toHaveCount(sources);
         await expect(page.locator('main')).toContainText(quoted);
         expect(await page.locator('body').innerText()).not.toContain('—');
@@ -539,7 +542,7 @@ for (const entry of ENTRIES) {
         ? 'waits until the trace is on screen before playing'
         : 'starts nothing when the trace comes on screen';
       test(title, async ({ page }) => {
-        await page.setViewportSize({ width: 1200, height: 760 });
+        await page.setViewportSize({ width: 1200, height: 640 });
         await page.goto(url);
         await expect(demo(page)).toHaveClass(/is-live/);
         if (!playback) await watchRedraws(page);

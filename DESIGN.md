@@ -1,6 +1,6 @@
 # Why They Stall 설계안
 
-2026-12-22 작성, 12-23 갱신 · 10개 항목과 `/check`, `/about`을 로컬에 만들었고 아직 배포하지 않음
+2026-12-22 작성, 12-23 갱신 · 10개 항목과 `/check`, `/about`을 공개함
 
 ## 1. 무엇을 만드나
 
@@ -185,3 +185,4 @@ const demos: Record<string, () => Promise<Demo>>;
 - **2026-12-23:** 원문을 읽지 못한 출처를 정리했다([docs/research/unread-sources.md](docs/research/unread-sources.md)). 초록만 읽은 연구는 페이지에 그렇게 적은 경우에만 남기고, 나머지는 문장과 출처를 뺐다. 이제 페이지 글의 기준은 `src/content/problems/`의 MDX이고, `docs/`의 제작 명세는 당시 기록이다.
 - **2026-12-23:** iPhone 시뮬레이터의 Safari(iOS 27, iOS 26.5)에서 전체 페이지를 확인했다. 오류, 가로 넘침, 44px보다 작은 버튼이 없었고 재생, 슬라이더, 복사가 동작했다(재생과 터치 조작은 iOS 27에서만 확인).
 - **2026-12-23:** 사이트 이름을 Why They Stall로 정했다. 주소는 비용이 들지 않는 taejunoh.com의 하위 주소를 우선 검토한다.
+- **2026-12-23:** 사용자가 `docs/`를 포함한 GitHub 공개와 배포를 승인했다. 저장소는 `taejunoh/why-they-stall`, 주소는 `whytheystall.taejunoh.com`이고 GitHub Pages로 배포한다. 오류 제보는 GitHub 이슈로 받는다.
