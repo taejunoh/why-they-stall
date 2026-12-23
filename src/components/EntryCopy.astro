@@ -1,0 +1,19 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'problems'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Content />
+
+<h2>When not to use this</h2>
+{entry.data.limits.map((paragraph) => <p>{paragraph}</p>)}
+
+<h2>Check your app</h2>
+<p>{entry.data.check}</p>
+<p class="site-nav"><a href="/check">See all the questions</a></p>

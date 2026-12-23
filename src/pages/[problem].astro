@@ -1,0 +1,55 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import DemoPlayer from '../components/DemoPlayer.astro';
+import EntryCopy from '../components/EntryCopy.astro';
+import Note from '../components/Note.astro';
+import { demos } from '../demos';
+import Layout from '../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const problems = await getCollection('problems');
+  return problems.map((entry) => ({ params: { problem: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'problems'>;
+}
+
+const { entry } = Astro.props;
+const { title, principle, summary, status, sources, verifiedOn } = entry.data;
+const verified = verifiedOn.toISOString().slice(0, 10);
+const load = demos[entry.id];
+if (!load) throw new Error(`No demo for entry "${entry.id}"`);
+const demo = await load();
+---
+
+<Layout title={title} description={summary}>
+  <nav class="site-nav" slot="nav"><a href="/">All problems</a></nav>
+  <h1>{title}</h1>
+  <p class="principle">{principle}</p>
+  <p class="summary">{summary}</p>
+  {
+    status === 'draft' && (
+      <p class="status">Draft. Some original papers are still to be read.</p>
+    )
+  }
+
+  <DemoPlayer id={entry.id} demo={demo} />
+  <Note text={demo.note} />
+
+  <EntryCopy entry={entry} />
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    {
+      sources.map(({ citation, url, access, sections }) => (
+        <li>
+          {url ? <a href={url}>{citation}</a> : citation}
+          <span>{sections ? `${access}: ${sections}` : access}.</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p>Checked on <time datetime={verified}>{verified}</time>.</p>
+  <p class="site-nav"><a href="/about#ratings">How the ratings work</a></p>
+</Layout>

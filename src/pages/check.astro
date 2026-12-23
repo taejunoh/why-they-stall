@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getProblems } from '../problems';
+
+const problems = await getProblems();
+const markdown = [
+  '# Check your app',
+  ...problems.map(({ data }) => `- [ ] **${data.title}**: ${data.check}`),
+].join('\n');
+---
+
+<Layout title="Check your app" description="Ten questions for finding interface problems in your own app.">
+  <nav class="site-nav" slot="nav"><a href="/">All problems</a></nav>
+  <h1>Check your app</h1>
+  <p>One question from each page. Open the screen you are working on and answer them one by one.</p>
+  <ul class="checks">
+    {
+      problems.map(({ id, data }) => (
+        <li>
+          <a href={`/${id}`}>{data.title}</a>
+          <p>{data.check}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="copy">
+    <button type="button" data-copy>Copy as Markdown</button>
+    <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+    <div data-copy-fallback hidden>
+      <label for="markdown">Copying did not work. Select the text and copy it.</label>
+      <textarea id="markdown" rows="12" readonly>{markdown}</textarea>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const status = document.querySelector('[data-copy-status]')!;
+  const fallback = document.querySelector<HTMLElement>('[data-copy-fallback]')!;
+  const text = fallback.querySelector('textarea')!;
+  const label = button.textContent;
+  let reset: number | undefined;
+
+  button.addEventListener('click', async () => {
+    window.clearTimeout(reset);
+    button.textContent = label;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(text.value);
+    } catch {
+      // Also reached when there is no clipboard at all.
+      fallback.hidden = false;
+      text.focus();
+      text.select();
+      return;
+    }
+    fallback.hidden = true;
+    button.textContent = status.textContent = 'Copied';
+    reset = window.setTimeout(() => {
+      button.textContent = label;
+      status.textContent = '';
+    }, 2000);
+  });
+</script>

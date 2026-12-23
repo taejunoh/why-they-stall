@@ -1,0 +1,71 @@
+---
+title: "They didn't notice the change"
+principle: "Change blindness"
+summary: "A change is easy to miss when the screen goes blank at the same moment."
+status: draft
+rating: Strong
+scope: Tested in interfaces
+limits:
+  - "Do not announce every change. If nobody needs to act on it, a quiet update in place is enough. When people open a completely different screen, there is no old version to compare."
+  - "Never use a blank, a reload, or a quiet update to hide a change that costs people something, such as a higher price or a new default. Say what changed before they agree to it."
+check: "When something people rely on changes, does the rest of the screen stay still, or does the screen say in words what changed?"
+sources:
+  - citation: "Head 2015, master's paper, University of North Carolina at Chapel Hill (not peer-reviewed)"
+    url: "https://cdr.lib.unc.edu/downloads/0p096b65j"
+    access: Relevant sections read
+    sections: "Literature review to conclusion, pages 6 to 35"
+  - citation: "Rensink, O'Regan & Clark 1997"
+    url: "https://www.cs.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
+    access: Full text read
+  - citation: "Brock, Quigley & Kristensson 2018"
+    url: "https://research-repository.st-andrews.ac.uk/handle/10023/13179"
+    access: Relevant sections read
+    sections: "Abstract to discussion"
+  - citation: "O'Regan, Rensink & Clark 1999 (authors' draft and supplement, not the printed version)"
+    url: "https://kevin-oregan.net/assets/Mudsplash/Nature_text/mudtext.html"
+    access: Full text read
+  - citation: "Simons & Rensink 2005"
+    url: "https://www.cs.ubc.ca/~rensink/publications/download/S&R-TICS-05a.pdf"
+    access: Relevant sections read
+    sections: "Pages 17 to 20"
+verifiedOn: 2026-12-23
+---
+
+## Why it happens
+
+When one row changes and everything else stays still, that row is the only thing that moves. Movement tends to draw attention.
+
+When the screen goes blank, every row vanishes and comes back. Nothing about that moment points to the row that is different. To find it, people have to compare the new screen with what they remember of the old one.
+
+Missing a change does not prove that people never took in the old screen. They may simply not have compared the two.
+
+## What to do
+
+1. Update the value in place, and keep everything else still.
+2. If the screen must reload, say what changed in words: "Pickup moved from 5 pm to 3 pm."
+3. Put that message next to the new value.
+4. If the change could cost people something, such as a missed pickup, ask them to confirm it.
+
+These steps follow from the cause. We found no controlled study showing that an animation or a highlight fixes this in ordinary app screens.
+
+## Example (fictional app)
+
+*Before:* The pickup screen reloads and is blank for half a second. It comes back with 3 pm where it said 5 pm. Nothing says so.
+
+*After:* The screen stays in place and only the time changes. The line below it says "Pickup moved from 5 pm to 3 pm."
+
+The new time is the same in both. This is an example, not a measured result.
+
+## Evidence: {frontmatter.rating}. {frontmatter.scope}.
+
+The rating rests mainly on lab studies. For interfaces, we have one web study and one tablet study.
+
+In a 2015 web study, 122 people looked at mock shop pages and had 5 seconds to click what had changed. They clicked the right element in 75.22% of trials when it changed in place, and in 16.89% when the page was hidden for half a second. This is a master's paper without peer review. People had practiced the task, so they knew a change was coming.
+
+The effect is well established in lab studies. In a 1997 study with photos, people found changes in 0.9 seconds on average. With an 80-millisecond blank between the versions, repeated over and over, changes to less important details took 10.9 seconds. An app screen usually changes once, so those times do not carry over.
+
+We could not open a study of this on phones, so we cite none.
+
+A blank is not the only cause, and changing in place is not a guarantee. In a 1999 photo study, a few small shapes that flashed up elsewhere were often enough to hide a change to a less important part of the picture. In a 2018 tablet study, people missed 42% of instant changes while they were moving the tablet.
+
+*Common misquote:* "Every page reload hides what changed." In the 2015 study, people clicked the right element in 69.96% of trials after a normal page reload. That was not reliably different from changing it in place. The paper's own discussion calls the two different, but its accuracy test does not support that. The pages were small, so a slow reload with a long blank could be another matter.

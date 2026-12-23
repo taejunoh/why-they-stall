@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About" description="How Why They Stall rates evidence, checks its sources, and was made.">
+  <nav class="site-nav" slot="nav"><a href="/">All problems</a></nav>
+  <h1>About</h1>
+  <p>
+    Why They Stall shows why common interface problems happen. On each page you change one cause and watch
+    what it does to a fictional app. Each page also says how far the evidence goes, including when it
+    does not go far.
+  </p>
+
+  <h2 id="ratings">How the ratings work</h2>
+  <p>
+    The rating covers one claim: the one tied to the cause you can change on that page. It does not
+    cover everything said about the principle.
+  </p>
+  <dl class="ratings">
+    <div>
+      <dt>Strong</dt>
+      <dd>Repeated many times, with results pointing the same way.</dd>
+    </div>
+    <div>
+      <dt>Conditional</dt>
+      <dd>The effect is there, but it depends on known conditions.</dd>
+    </div>
+    <div>
+      <dt>Mixed</dt>
+      <dd>Studies or reviews disagree.</dd>
+    </div>
+    <div>
+      <dt>Thin</dt>
+      <dd>Few studies, or a narrow setting.</dd>
+    </div>
+  </dl>
+  <p>
+    Next to the rating, each page says whether the claim was tested in interfaces or extended to
+    interfaces from other research, such as lab studies of memory.
+  </p>
+
+  <h2>How sources are checked</h2>
+  <p>
+    The rating is set before the demo is designed. Each source says how much of it was read: the full
+    text, the relevant sections, a page summary, only the abstract, or only another paper's account of
+    it. When a study could not be opened, the page says so or leaves it out.
+  </p>
+
+  <h2>What the demos show</h2>
+  <p>
+    The demos are illustrations, not evidence. The app, its data, and its screens are invented. They
+    show what an interface does. They do not show what people think or do, because that would be a
+    guess. There is one exception: the curve on <a href="/they-miss-the-control">the page about small
+    buttons</a> is drawn from an equation published in a 2020 study.
+  </p>
+
+  <h2>How this site was made</h2>
+  <p>
+    This site was made with AI. Claude, an AI model, looked for the studies, read them, and wrote the
+    text, the demos, and the code. A person chose the direction and approved the plans. "We" on this site means both.
+  </p>
+
+  <h2>Corrections</h2>
+  <p>
+    None so far. When a page turns out to be wrong, the change and its date will be listed here.
+  </p>
+</Layout>

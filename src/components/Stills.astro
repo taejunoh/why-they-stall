@@ -1,0 +1,20 @@
+---
+import type { Demo } from '../demos/types';
+
+interface Props {
+  demo: Demo;
+}
+
+const { demo } = Astro.props;
+---
+
+<div class="stills">
+  {
+    demo.stills.map(({ t, value, caption }) => (
+      <figure>
+        <div role="img" aria-label={demo.imageLabel} set:html={demo.svg(t, value)} />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>

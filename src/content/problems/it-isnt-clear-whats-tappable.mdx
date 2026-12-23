@@ -1,0 +1,81 @@
+---
+title: "It isn't clear what's tappable"
+principle: "Signifiers"
+summary: "A control with no outline or fill can look like plain text. In one online study, buttons like that were chosen least and took longest."
+status: draft
+rating: Thin
+scope: Tested in interfaces
+limits:
+  - "Do not put an outline around everything. If plain text has one too, the outline no longer sets a control apart. A list where every row is a link, like this site's home page, may not need an outline. We found no study that tested one."
+  - "Never make a choice look like plain text to hide it, such as a filled Accept button beside a Decline that looks like part of a sentence. Do not make an ad look like one of your own controls."
+check: "Without trying anything, can you point to every control on the screen, and does any plain text look the same as one of them?"
+sources:
+  - citation: "Lücken, Bruder & Steinicke 2015 (in German)"
+    url: "https://dl.gi.de/handle/20.500.12116/7879"
+    access: Full text read
+  - citation: "Moran 2017, Nielsen Norman Group (not peer-reviewed)"
+    url: "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/"
+    access: Full text read
+  - citation: "Urbano, Guerreiro & Nicolau 2020 (author copy)"
+    url: "http://web.tecnico.ulisboa.pt/hugo.nicolau/publications/2020/Urbano-BIT-2020.pdf"
+    access: Full text read
+  - citation: "Swearngin & Li 2019"
+    url: "https://arxiv.org/pdf/1902.11247"
+    access: Full text read
+  - citation: "Spiliotopoulos, Rigou & Sirmakessis 2018"
+    url: "https://doi.org/10.3390/mti2020031"
+    access: Abstract only
+  - citation: "Norman 2008"
+    url: "https://jnd.org/signifiers-not-affordances/"
+    access: Full text read
+  - citation: "W3C, Understanding WCAG 2.2, success criterion 1.4.11, Non-text Contrast"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+    access: Relevant sections read
+    sections: "Boundaries and examples"
+verifiedOn: 2026-12-22
+---
+
+## Why it happens
+
+A signifier is any cue that people can perceive and use to work out what something is for. The design writer Don Norman proposed the word for this in 2008. An outline around a word is one such cue.
+
+Take the outline away and the control still works. But if it has the same type, size, and color as the text around it, nothing in its look says that it is a control. People are left with its words, its position, or trying it.
+
+## What to do
+
+1. Give each control something that no plain text on that screen has. An outline or a light fill is enough.
+2. Keep that look off anything that does nothing.
+3. Use the same look for the same kind of control on every screen.
+
+Step 1 follows from the one study that tested this directly. The other two are our judgment.
+
+## Example (fictional app)
+
+*Before:* A loan screen lists five short lines in one text style. "Renewal" opens a new screen. The other four do nothing, and they look the same.
+
+*After:* "Renewal" has an outline. Its text, size, and color are the same as before, and the other four lines have not changed.
+
+This is an example, not a measured result.
+
+## Evidence: {frontmatter.rating}. {frontmatter.scope}.
+
+One study tested this cause directly. In 2015, 332 people clicked through 18 mock shop pages online. Each page showed two buttons, with their styles picked at random. Buttons that were only text, with no outline or fill, were clicked least often and took the longest. The difference in time was reliable against each of the other five styles.
+
+Those five did not differ reliably from each other in time. They included a plain outline, a plain gray fill, and a 3D look. Adding a shadow made no reliable difference either.
+
+The study has clear limits:
+
+- "Least often" means against the other button on the page. The paper reports no test for how often each style was clicked.
+- The times cover only the button people chose.
+- People used a mouse on web pages, not a finger on a phone.
+- It is a four-page paper, and we found no repeat of it.
+
+Other studies point the same way, but they changed several things at once, so they cannot say that the outline was the reason. In a 2017 test by a consulting firm, 71 people took 22% longer on average to find where to click when the cues were weak. On 3 of the 9 pages, though, people's gaze followed nearly the same pattern either way. Those pages had little on them, a familiar layout, and targets that stood out. In a 2020 study, 40 people were asked to click everything that looked clickable. With a flat design instead of a realistic one, errors rose from 6% to 11% for younger adults and from 10% to 25% for older adults.
+
+Not every study finds a cost. A 2018 study reported no effect of flat design on recognizing icons, or on time or errors with them. We have read only its abstract.
+
+People do misjudge what is tappable. In a 2019 study, workers looked at screenshots of Android apps and labeled 20,174 elements. Of the elements that were not clickable, 39% got the label "tappable". Of the clickable ones, 10% got "not tappable". This shows how screens look to people, not what they do when using them.
+
+The web accessibility guidelines do not require a visible boundary when a control's text or position already identifies it. They still encourage one.
+
+*Common misquote:* "Flat design makes people 22% slower." That number is from the 2017 test. It covers only the time spent looking for where to click, on nine pairs of pages where several cues were weakened together. The article itself says the slowdown for a whole task would often be smaller.

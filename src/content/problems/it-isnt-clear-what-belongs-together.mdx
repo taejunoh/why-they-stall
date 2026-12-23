@@ -1,0 +1,79 @@
+---
+title: "It isn't clear what belongs together"
+principle: "Proximity"
+summary: "People tend to see closer things as a group, so a label should sit clearly nearer its own value than any other."
+status: draft
+rating: Strong
+scope: Extended to interfaces
+limits:
+  - "Do not rely on spacing alone when there is no room for a clearly larger gap, such as in a dense table. Use another cue, such as a line between rows. Boxes and lines can override spacing, so make sure they group the same things."
+  - "Using distance to hide something is manipulation. Do not place a fee, a condition, or a warning far from the choice it affects, or beside something it does not belong to."
+check: "With the first and last rows out of view, is each label clearly nearer its own field than the one before it, even without a box or a line?"
+sources:
+  - citation: "Wertheimer 1923 (abridged English translation, 1938)"
+    url: "https://psychclassics.yorku.ca/Wertheimer/Forms/forms.htm"
+    access: Relevant sections read
+    sections: "The whole abridged translation, without its figures"
+  - citation: "Kubovy, Holcombe & Wagemans 1998"
+    url: "https://lirias.kuleuven.be/retrieve/93542"
+    access: Relevant sections read
+    sections: "Introduction, model, response errors, Experiment 1 discussion, and general discussion"
+  - citation: "Van der Hulst, van Heusden, Wagemans & Moors 2024"
+    url: "https://doi.org/10.3758/s13414-023-02770-w"
+    access: Relevant sections read
+    sections: "Abstract, introduction, method, and opening of the general discussion"
+  - citation: "Wagemans et al. 2012"
+    url: "https://ruccs.sas.rutgers.edu/images/archive/personal-manish-singh/papers/Wagemans_etal_2012_I.pdf"
+    access: Relevant sections read
+    sections: "Grouping principles, lattice studies, proximity in contours, and summary table"
+  - citation: "Palmer & Rock 1994"
+    url: "https://doi.org/10.3758/BF03200760"
+    access: Relevant sections read
+    sections: "Abstract, introduction, and passages on proximity and connectedness"
+  - citation: "Palmer 1992"
+    url: "https://doi.org/10.1016/0010-0285(92)90014-s"
+    access: Abstract only
+  - citation: "Penzo 2006"
+    url: "https://www.uxmatters.com/mt/archives/2006/07/label-placement-in-forms.php"
+    access: Full text read
+  - citation: "Brumby & Zhuang 2015"
+    url: "https://discovery.ucl.ac.uk/1499240/1/DuncanBrumby_Visual%20Grouping_paper359final.pdf"
+    access: Full text read
+verifiedOn: 2026-12-23
+---
+
+## Why it happens
+
+Spacing works by comparison. In the demo, a label with 5 units below it and 19 above looks tied to the date below. With 12 on each side, the spacing says nothing. One gap means little until you compare it with the other.
+
+In 1923, Max Wertheimer described this with a row of dots. His two gaps always added up to 22 mm. At 2 and 20 mm, the dots formed clear pairs. At 11 and 11 mm, the row looked even. The demo uses the same idea with labels and dates.
+
+Distance is one cue among several. Things that look alike, a shared box, or a joining line can strengthen it or override it. So can habit: many forms put the label above its field, and that can settle an unclear gap.
+
+## What to do
+
+1. When labels sit above their fields, make the gap above each label clearly larger than the gap below it.
+2. Compare the two gaps. Do not check one gap against a fixed number.
+3. Scroll until the first and last rows are out of view, then check the rows in the middle.
+4. Check again with larger text, labels that wrap, and error messages showing.
+5. Connect each label to its field in the code too. Spacing only helps people who can see it.
+
+These steps follow from the cause. We found no study that tested which gaps are clear enough in a form.
+
+## Example (fictional app)
+
+*Before:* On the pickup form, every gap is 12 units. "Return" sits halfway between 11 March and 15 March.
+
+*After:* The gap below each label is 5 units, and the gap above it is 19. "Return" sits just above 15 March. The dates are in the same places, and the form is the same length.
+
+This is an example, not a measured result.
+
+## Evidence: {frontmatter.rating}. {frontmatter.scope}.
+
+The strong part is about seeing: other things being equal, people tend to see nearer things as a group. A 1998 paper looked again at data from 7 people and ran three experiments with 10, 9, and 18 students. How strongly dots grouped depended on how the distances compared, not on their absolute size, within the range it tested. In a 2024 study of 25 students, everyone grouped by closeness, though some were much more sensitive to it than others.
+
+Forms are the extended part. The 1998 study showed dots for 0.3 seconds. A form has words, a reading order, and no time limit. We found no study that counted wrong pairings in forms. In one eye-tracking article, people paired labels correctly even across large gaps, but took longer. Moving from label to field typically took about 500 milliseconds with large, uneven gaps, and about 50 with the label directly above. The article gives no sample size or statistics, and it changed distance, position, and alignment together.
+
+Grouping does not always make people faster. In a test with 36 people, putting boxes around groups of menu items slowed the search when the items were in random order: 4.51 seconds, compared with 3.95 without boxes. That test used boxes, not spacing.
+
+*Common misquote:* "The law of proximity says that close things are seen as a group." Wertheimer described closeness as one factor among several that compete, and showed cases where similarity or direction wins. Later work added shared boxes and joining lines. We have read only the abstract of the 1992 study of shared boxes. It reports demonstrations in which a shared area beat closeness.

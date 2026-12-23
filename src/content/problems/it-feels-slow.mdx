@@ -1,0 +1,65 @@
+---
+title: "It feels slow"
+principle: "Response time"
+summary: "When the screen stays the same after a tap, nothing tells people the tap worked, and a longer gap can make the result feel less connected to what they did."
+status: draft
+rating: Conditional
+scope: Extended to interfaces
+limits:
+  - "Faster is not always better. In a lab study of mock travel sites, 62–63% preferred a 30- or 60-second wait that showed the work over instant results. With only a progress bar, 42% and 23% did. The work shown was simulated. In a mock dating site, when the result was poor, showing the work made people rate the service lower."
+  - "Showing real work is honest. Fake steps, added delay, or progress that does not match the work is manipulation. Never say something is done before it is."
+check: "After every tap, does the screen show right away, and truthfully, that the tap was received?"
+sources:
+  - citation: "Doherty & Thadhani 1982, The Economic Value of Rapid Response Time, IBM GE20-0752-0"
+    url: "https://archive.computerhistory.org/resources/access/text/2024/03/102751398-05-01-acc.pdf"
+    access: Full text read
+  - citation: "Nielsen, Response Times: The 3 Important Limits"
+    url: "https://www.nngroup.com/articles/response-times-3-important-limits/"
+    access: Full text read
+  - citation: "Buehner & May 2004, Quarterly Journal of Experimental Psychology 57B:179-191"
+    url: "https://doi.org/10.1080/02724990344000123"
+    access: Abstract only
+  - citation: "White 2025, Royal Society Open Science 12:250244"
+    url: "https://doi.org/10.1098/rsos.250244"
+    access: Relevant sections read
+    sections: "Abstract, procedure, Experiment 4, and the delay part of the general discussion"
+  - citation: "Guski & Troje 2003"
+    url: "https://www.biomotionlab.ca/Text/PP_Guski.pdf"
+    access: Full text read
+  - citation: "Buell & Norton 2011"
+    url: "https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf"
+    access: Full text read
+  - citation: "Harrison et al. 2007"
+    url: "https://chrisharrison.net/projects/progressbars/ProgBarHarrison.pdf"
+    access: Full text read
+  - citation: "Harrison et al. 2010"
+    url: "https://chrisharrison.net/projects/progressbars2/ProgressBarsHarrison.pdf"
+    access: Full text read
+verifiedOn: 2026-12-23
+---
+
+## Why it happens
+
+We use timing to connect an action with its result, and a longer gap can make the two seem less connected. How much a delay matters depends on when people expect the result. A 2004 study reports that a small change to its instructions removed the effect of delay completely. We have read only its abstract.
+
+## What to do
+
+1. Change something at the point of the tap right away, such as the button label.
+2. Show the result in the same place.
+3. If the work takes longer, say what is really happening. Show progress only if you can measure it.
+4. Make a second tap harmless. It should not create a second reservation.
+5. Measure from the tap to the visible change, on a slow phone and network. Then shorten it.
+
+## Example (fictional app)
+
+*Before:* You tap Reserve. The button stays the same until the reservation is confirmed.
+
+*After:* The button changes to "Reserving…" right away, then to "Reserved" once it is confirmed. If it fails, it says "Not reserved. Try again."
+
+The confirmation takes the same time in both. This is an example, not a measured result.
+
+## Evidence: {frontmatter.rating}. {frontmatter.scope}.
+
+The link between delay and cause comes from lab studies, not everyday apps. Studies of collision animations, with delays under half a second, found no single cut-off. Ratings of cause fell as the delay grew. In one 2025 study they stopped falling after about 0.07 seconds and stayed moderate. Small lab studies also found that the way a progress bar moves or looks can change how long a wait seems.
+
+*Common misquote:* "Responses must take less than 400 ms." This is often credited to a 1982 IBM paper, but we did not find that limit in it. The paper reports that programmers did 180 transactions per hour at 3 seconds and 371 at 0.3 seconds. It takes these numbers from an earlier IBM study and does not say how that study was run. IBM sold computers. The popular 0.1, 1 and 10 second limits are useful guidance, not new test results.

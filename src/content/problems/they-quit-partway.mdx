@@ -1,0 +1,70 @@
+---
+title: "They quit partway"
+principle: "Progress feedback"
+summary: "In long web surveys, more people quit when the progress indicator moved slowly at first. Showing progress is not a proven way to keep people, and it can do harm when it makes the task look longer than it is."
+status: draft
+rating: Conditional
+scope: Tested in interfaces
+limits:
+  - "Do not add a progress bar just to keep people. In surveys, a steady bar did not reliably reduce quitting. The 2013 review covered no surveys shorter than five minutes, and we found no controlled study of sign-up or checkout."
+  - "A bar that runs ahead of the work misleads people, even if it keeps some of them. The authors of the 2013 review call that design ethically questionable. The same goes for a head start that changes nothing, or a bar that hides how much is left."
+check: "When half the real work is done, does your progress bar show about half?"
+sources:
+  - citation: "Conrad, Couper, Tourangeau & Peytchev 2010, Interacting with Computers 22:417-427"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910434/"
+    access: Relevant sections read
+    sections: "Abstract, introduction, Experiment 1, and parts of Experiment 2 and the conclusion"
+  - citation: "Villar, Callegaro & Yang 2013, Social Science Computer Review 31:744-762"
+    url: "https://openaccess.city.ac.uk/id/eprint/14427/"
+    access: Relevant sections read
+    sections: "Abstract, introduction, results, and discussion"
+  - citation: "Kivetz, Urminsky & Zheng 2006, Journal of Marketing Research 43:39-58"
+    url: "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf"
+    access: Relevant sections read
+    sections: "Abstract, introduction, theory, café program, illusory progress tests, most of the music program, and parts of the retention section and general discussion"
+  - citation: "Nunes & Drèze 2006, Journal of Consumer Research 32:504-512"
+    url: "https://doi.org/10.1086/500480"
+    access: Abstract only
+verifiedOn: 2026-12-23
+---
+
+## Why it happens
+
+Early progress tells people how long the rest will take. If half the questions are done and the bar shows 20%, the form looks much longer than it is.
+
+A slow start also seems to leave a lasting impression. In a 2010 experiment, people who saw slow progress at first found the survey less interesting, and thought it took longer, than people who saw fast progress at first. The indicator sped up by the end, but that did not seem to change their view.
+
+## What to do
+
+1. Make the bar count the work, not the pages. A page with six questions should move it further than a page with one.
+2. Say how long the form takes, and check that against real times.
+3. Remove questions you do not need. That cuts the real work, not just how it looks.
+4. If an answer adds questions, say so. Do not let the bar stop or jump back without a reason.
+5. Save answers as people go, so stopping does not mean starting again.
+
+These steps follow from the cause. We found no study that tested them in a sign-up form.
+
+## Example (fictional app)
+
+*Before:* The borrower card form has ten questions on five pages, and the bar counts pages. The first page has six of the questions. When you finish it, the bar says "20%".
+
+*After:* The bar counts questions. When you finish the first page, it says "60%".
+
+The questions are the same in both. This is an example, not a measured result.
+
+## Evidence: {frontmatter.rating}. {frontmatter.scope}.
+
+In a 2010 experiment, 3,179 people started a web survey with 57 pages of questions. Some saw their progress at the top of each page, as text such as "17% completed". The share who quit depended on how that number moved:
+
+- **Slow at first, then faster:** 21.8%
+- **Steady:** 14.4%
+- **No indicator:** 12.7%
+- **Fast at first, then slower:** 11.3%
+
+Only the slow start differed reliably from no indicator. The invitation promised five to seven minutes, but the survey took more than 20, which the authors say may have hidden a benefit. In a second experiment, the slow start again had the highest rate.
+
+A 2013 review of 32 survey experiments found the same direction. With a slow start, the odds of quitting were 1.56 times as high as with no indicator. A steady indicator did not reliably help. A fast start helped reliably only after one unusual study was left out. The review includes the 2010 experiments, so the two are not independent.
+
+*Common misquote:* "People speed up as they get close to a goal, so show them progress and they will finish." The idea is called the goal gradient. In a 2006 café study, customers did buy coffee faster as they neared a free one, but that result comes from 949 finished cards. The researchers also bought back 73 unfinished cards. Those they analyzed showed no steady speed-up. In the 2010 survey, people did not change pace with any indicator.
+
+Giving people a head start is also less certain than it sounds. In the café, 108 customers got either a 10-stamp card or a 12-stamp card with two stamps already filled in. The second group finished in 12.7 days on average, compared with 15.6. That measures speed. We did not find how many in each group finished. Another 2006 study reports that a head start raised completion, but we have read only its abstract.

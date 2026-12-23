@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+test-results/
+.claude/.cc-writes/
+playwright-report/
+.DS_Store
+.env
+.env.*
+.vitest/

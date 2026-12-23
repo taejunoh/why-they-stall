@@ -1,0 +1,82 @@
+---
+import type { Demo } from '../demos/types';
+import Stills from './Stills.astro';
+
+interface Props {
+  id: string;
+  demo: Demo;
+}
+
+const { id, demo } = Astro.props;
+const { cause, durationMs, describe } = demo;
+---
+
+<div class="demo" data-demo={id}>
+  <div class="player">
+    <div
+      data-stage
+      role="img"
+      aria-label={demo.imageLabel}
+      set:html={demo.svg(0, cause.initial)}
+    />
+    <div class="controls">
+      <div class="cause-head">
+        <label for="cause">{cause.label}</label>
+        <output for="cause" aria-live="off" data-cause-value>{cause.format(cause.initial)}</output>
+      </div>
+      <input
+        id="cause"
+        class="cause"
+        type="range"
+        min={cause.min}
+        max={cause.max}
+        step={cause.step}
+        value={cause.initial}
+        aria-valuetext={cause.speak(cause.initial)}
+        autocomplete="off"
+        data-cause
+      />
+      <p class="describe" data-describe>{describe(cause.initial)}</p>
+      <p class="visually-hidden" aria-live="polite" data-announce></p>
+      {
+        durationMs > 0 && (
+          <div class="timeline">
+            <button type="button" data-play>Play</button>
+            <input
+              type="range"
+              aria-label="Timeline"
+              min="0"
+              max={durationMs}
+              step="100"
+              value="0"
+              autocomplete="off"
+              data-timeline
+            />
+          </div>
+        )
+      }
+    </div>
+  </div>
+  <Stills demo={demo} />
+</div>
+
+<script>
+  import { demos } from '../demos';
+
+  // Load the animation only when the demo is near the screen.
+  for (const el of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const near = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        const [{ createPlayer }, demo] = await Promise.all([
+          import('../demos/player'),
+          demos[el.dataset.demo!](),
+        ]);
+        createPlayer(el, demo);
+      },
+      { rootMargin: '200px' },
+    );
+    near.observe(el);
+  }
+</script>

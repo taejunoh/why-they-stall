@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getProblems } from '../problems';
+
+const problems = await getProblems();
+const intro =
+  'Interface problems, explained by their causes. Change a cause, watch what it does, and see how far the evidence goes.';
+---
+
+<Layout description={intro}>
+  <h1>Why They Stall</h1>
+  <p>{intro}</p>
+  <ul class="problems">
+    {
+      problems.map((problem) => (
+        <li>
+          <a href={`/${problem.id}`}>
+            <span class="title">{problem.data.title}</span>
+            <span class="principle">{problem.data.principle}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <nav class="site-nav" slot="after">
+    <a href="/check">Check your app</a>
+    <a href="/about">About</a>
+  </nav>
+</Layout>
