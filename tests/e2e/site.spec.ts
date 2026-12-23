@@ -242,6 +242,29 @@ test.describe('pages', () => {
     }
   });
 
+  test('has a link preview image on every page', async ({ page, request }) => {
+    for (const url of ['/', '/check', '/about', ...ENTRIES.map((entry) => entry.url)]) {
+      await page.goto(url);
+      const entry = ENTRIES.find((e) => e.url === url);
+      const meta = (name: string) =>
+        page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
+
+      const image = `https://whytheystall.taejunoh.com/og/${entry ? url.slice(1) : 'home'}.png`;
+      expect(await meta('og:image')).toBe(image);
+      expect(await meta('twitter:image')).toBe(image);
+      expect(await meta('og:image:width')).toBe('1200');
+      expect(await meta('og:image:height')).toBe('630');
+      expect(await meta('og:image:alt')).toMatch(new RegExp(`^${entry?.title ?? 'Why They Stall'}\\. \\S`));
+      expect(await meta('og:type')).toBe(entry ? 'article' : 'website');
+      expect(await meta('og:url')).toBe(await page.locator('link[rel="canonical"]').getAttribute('href'));
+      expect(await meta('twitter:card')).toBe('summary_large_image');
+
+      const response = await request.get(new URL(image).pathname);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
+    }
+  });
+
   test('home lists every entry', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('main a')).toHaveCount(ENTRIES.length);

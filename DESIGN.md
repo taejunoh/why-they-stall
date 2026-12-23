@@ -186,3 +186,4 @@ const demos: Record<string, () => Promise<Demo>>;
 - **2026-12-23:** iPhone 시뮬레이터의 Safari(iOS 27, iOS 26.5)에서 전체 페이지를 확인했다. 오류, 가로 넘침, 44px보다 작은 버튼이 없었고 재생, 슬라이더, 복사가 동작했다(재생과 터치 조작은 iOS 27에서만 확인).
 - **2026-12-23:** 사이트 이름을 Why They Stall로 정했다. 주소는 비용이 들지 않는 taejunoh.com의 하위 주소를 우선 검토한다.
 - **2026-12-23:** 사용자가 `docs/`를 포함한 GitHub 공개와 배포를 승인했다. 저장소는 `taejunoh/why-they-stall`, 주소는 `whytheystall.taejunoh.com`이고 GitHub Pages로 배포한다. 오류 제보는 GitHub 이슈로 받는다.
+- **2026-12-23:** 데모 그림을 써서 링크 미리보기 이미지를 추가했다(`public/og/`, `npm run og`로 생성).

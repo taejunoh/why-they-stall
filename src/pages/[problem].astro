@@ -23,7 +23,7 @@ if (!load) throw new Error(`No demo for entry "${entry.id}"`);
 const demo = await load();
 ---
 
-<Layout title={title} description={summary}>
+<Layout title={title} description={summary} entry={{ id: entry.id, imageLabel: demo.imageLabel }}>
   <nav class="site-nav" slot="nav"><a href="/">All problems</a></nav>
   <h1>{title}</h1>
   <p class="principle">{principle}</p>

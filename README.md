@@ -22,6 +22,7 @@ npm run dev        # http://localhost:4321
 npm run check      # types
 npm test           # unit tests
 npm run test:e2e   # browser tests, uses the installed Google Chrome
+npm run og         # link preview images; rerun when a title, principle or drawing changes
 ```
 
 ## Where things are
